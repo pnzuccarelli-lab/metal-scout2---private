@@ -87,8 +87,9 @@ class TestWeight(unittest.TestCase):
 
 class TestPurity(unittest.TestCase):
     def test_gold_karats(self):
-        cases = {"24k": 0.999, "22 kt": 0.9167, "18K": 0.750,
-                 "14 karat": 0.5833, "10k": 0.4167}
+        cases = {"24k": 0.999, "23k": 0.9583, "22 kt": 0.9167, "21k": 0.875,
+                 "20k": 0.8333, "18K": 0.750, "15k": 0.625, "14 karat": 0.5833,
+                 "12k": 0.500, "10k": 0.4167, "9k": 0.375}
         for mark, purity in cases.items():
             m, p, _ = extract_metal_and_purity(f"{mark} gold ring")
             self.assertEqual(m, "gold", mark)
@@ -97,6 +98,13 @@ class TestPurity(unittest.TestCase):
     def test_gold_millesimal(self):
         m, p, _ = extract_metal_and_purity("gold chain marked 585")
         self.assertEqual((m, round(p, 4)), ("gold", 0.5833))
+
+    def test_gold_millesimal_uncommon_karats(self):
+        cases = {"375": 0.375, "500": 0.500, "625": 0.625, "833": 0.8333, "958": 0.9583}
+        for code, purity in cases.items():
+            m, p, _ = extract_metal_and_purity(f"gold ring marked {code}")
+            self.assertEqual(m, "gold", code)
+            self.assertAlmostEqual(p, purity, msg=code)
 
     def test_sterling(self):
         for txt in ["sterling flatware", "ring marked 925", "necklace .925"]:
@@ -128,9 +136,17 @@ class TestRiskFlags(unittest.TestCase):
                     "rolled gold brooch", "vintage g.f. locket"]:
             self.assertIn("gold_filled", detect_risk_flags(txt), txt)
 
+    def test_gold_filled_concatenated_karat_designator(self):
+        # No space between the karat number and the designator letters —
+        # a plain word-boundary regex misses these (K and G are both \w).
+        for txt in ["14KGF chain 30 grams", "12KGP ring", "18KGE bracelet", "10GF scrap lot"]:
+            flags = detect_risk_flags(txt)
+            self.assertTrue({"gold_filled", "plated"} & set(flags), txt)
+
     def test_plated_variants(self):
         for txt in ["gold plated chain", "HGE ring", "gold tone necklace",
-                    "vermeil earrings", "electroplated tray"]:
+                    "vermeil earrings", "electroplated tray",
+                    "goldwashed pendant", "gold over chain", "gold clad bracelet"]:
             self.assertIn("plated", detect_risk_flags(txt), txt)
 
     def test_stones(self):

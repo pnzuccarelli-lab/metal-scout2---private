@@ -36,7 +36,8 @@ opportunity when all-in ≤ threshold_pct × melt        (default 0.80)
 
 Spot prices come from gold-api.com (no key), cached 15 minutes, with stale-
 price warnings if the provider goes down. Purity table: gold 24k/.999,
-22k/.9167, 18k/.750, 14k/.5833, 10k/.4167; silver .999 / .925 / .900 / .800.
+23k/.958, 22k/.9167, 21k/.875, 20k/.8333, 18k/.750, 15k/.625, 14k/.5833,
+12k/.500, 10k/.4167, 9k/.375; silver .999 / .925 / .900 / .800.
 Weights parsed from grams, dwt (×1.55517), troy oz (×31.1035), and bare "oz"
 (ambiguous — configurable interpretation + confidence penalty).
 
@@ -83,7 +84,7 @@ never end up in the file.
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -v    # 32 tests, all offline
+python -m unittest discover -s tests -v    # 34 tests, all offline
 ```
 
 ## Files

@@ -21,11 +21,15 @@ TROY_OZ_TO_G = 31.1035
 AVOIR_OZ_TO_G = 28.3495
 
 GOLD_PURITY = {
-    "24k": 0.999, "22k": 0.9167, "18k": 0.750, "14k": 0.5833, "10k": 0.4167,
+    "24k": 0.999, "23k": 0.9583, "22k": 0.9167, "21k": 0.875, "20k": 0.8333,
+    "18k": 0.750, "15k": 0.625, "14k": 0.5833, "12k": 0.500, "10k": 0.4167,
+    "9k": 0.375,
 }
 # Millesimal stamps that map onto karat purities
 GOLD_MILLESIMAL = {
-    "999": 0.999, "916": 0.9167, "750": 0.750, "585": 0.5833, "417": 0.4167,
+    "999": 0.999, "958": 0.9583, "916": 0.9167, "875": 0.875, "833": 0.8333,
+    "750": 0.750, "625": 0.625, "585": 0.5833, "500": 0.500, "417": 0.4167,
+    "375": 0.375,
 }
 SILVER_PURITY = {
     "fine": 0.999, "sterling": 0.925, "coin": 0.900, "european": 0.800,
@@ -35,8 +39,8 @@ SILVER_PURITY = {
 
 # Order matters only for readability; all patterns are checked.
 RISK_PATTERNS = {
-    "gold_filled": r"\bgold[\s-]*filled\b|\bg\.?f\.?\b|\b1/(?:10|20)\s*\d{1,2}\s*k|\brolled\s+gold\b|\br\.?g\.?p\.?\b",
-    "plated": r"\bgold[\s-]*plated?\b|\bg\.?p\.?\b(?!\w)|\bh\.?g\.?e\.?\b|\belectroplat|\bgold[\s-]*tone[d]?\b|\bsilver[\s-]*tone[d]?\b|\bsilver[\s-]*plated?\b|\bsilverplate\b|\bepns\b|\bvermeil\b|\bgilt\b",
+    "gold_filled": r"\bgold[\s-]*filled\b|\bg\.?f\.?\b|\b1/(?:10|20)\s*\d{1,2}\s*k|\brolled\s+gold\b|\br\.?g\.?p\.?\b|\b\d{1,2}\s*k?(?:gf|gp|ge|gep|hge|hgp|rgp|f)\b",
+    "plated": r"\bgold[\s-]*plated?\b|\bg\.?p\.?\b(?!\w)|\bh\.?g\.?e\.?\b|\belectroplat|\bgold[\s-]*tone[d]?\b|\bgold[\s-]*(?:wash(?:ed)?|over|clad)\b|\bsilver[\s-]*tone[d]?\b|\bsilver[\s-]*plated?\b|\bsilverplate\b|\bepns\b|\bvermeil\b|\bgilt\b",
     "stones": r"\bdiamonds?\b|\bgemstones?\b|\bstones?\b|\brub(?:y|ies)\b|\bsapphires?\b|\bemeralds?\b|\bopals?\b|\bturquoise\b|\bpearls?\b|\bc\.?z\.?\b|\bcubic\s+zirconia\b|\bonyx\b|\bgarnets?\b|\bamethyst\b|\btopaz\b|\bjade\b|\bcoral\b",
     "untested": r"\buntested\b|\bnot\s+tested\b|\bunmarked\b|\bas[\s-]*is\b|\bunknown\s+(?:purity|content|metal)\b",
 }
@@ -111,8 +115,8 @@ def extract_weight(text: str, plain_oz_mode: str = "avoirdupois"):
 
 # ---------------------------------------------------------------- purity
 
-GOLD_KARAT_RE = re.compile(r"\b(24|22|18|14|10)\s*k(?:t|arat)?\b", re.I)
-GOLD_MILLESIMAL_RE = re.compile(r"(?<!\d)\.?(999|916|750|585|417)(?!\d)")
+GOLD_KARAT_RE = re.compile(r"\b(24|23|22|21|20|18|15|14|12|10|9)\s*k(?:t|arat)?\b", re.I)
+GOLD_MILLESIMAL_RE = re.compile(r"(?<!\d)\.?(999|958|916|875|833|750|625|585|500|417|375)(?!\d)")
 GOLD_WORD_RE = re.compile(r"\bgold\b", re.I)
 
 SILVER_STERLING_RE = re.compile(r"\bsterling\b|(?<!\d)\.?925(?!\d)", re.I)
