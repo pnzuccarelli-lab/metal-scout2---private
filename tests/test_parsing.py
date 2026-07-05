@@ -194,6 +194,22 @@ class TestMeltAndEvaluate(unittest.TestCase):
         self.assertEqual(ev.skip_reason, "no_spot_price")
         self.assertFalse(ev.is_opportunity)
 
+    def test_no_metal_detected(self):
+        ev = evaluate(self._listing("vintage costume jewelry lot, no markings"),
+                      CFG, GOLD, SILVER)
+        self.assertIsNone(ev.metal)
+        self.assertEqual(ev.skip_reason, "no_metal_detected")
+        self.assertIsNone(ev.melt_value)
+        self.assertFalse(ev.needs_review)
+
+    def test_no_purity_detected_needs_review(self):
+        ev = evaluate(self._listing("estate gold ring, 5 grams"), CFG, GOLD, SILVER)
+        self.assertEqual(ev.metal, "gold")
+        self.assertIsNone(ev.purity)
+        self.assertEqual(ev.skip_reason, "no_purity_detected")
+        self.assertTrue(ev.needs_review)
+        self.assertIsNone(ev.melt_value)
+
     def test_untested_lowers_confidence(self):
         base = evaluate(self._listing("14k gold ring 5 grams tested"), CFG, GOLD, SILVER)
         risky = evaluate(self._listing("14k gold ring 5 grams untested"), CFG, GOLD, SILVER)
