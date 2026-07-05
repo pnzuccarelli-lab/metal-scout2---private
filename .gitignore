@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+metal_scout.db
+metal_scout.log
+dashboard_out/

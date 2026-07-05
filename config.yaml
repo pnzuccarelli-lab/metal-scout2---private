@@ -1,0 +1,92 @@
+# ============================================================
+# Metal Scout configuration
+# ============================================================
+
+# Opportunity threshold: flag when all-in cost <= threshold * melt value
+threshold_pct: 0.80
+
+# Sales tax rate applied to (price + buyer's premium). Default: 8.25%
+sales_tax_rate: 0.0825
+
+# Haircut applied to stated weight when a lot appears to contain stones
+# (stones inflate listed weight). 0.15 = assume 15% of weight is not metal.
+stone_weight_haircut: 0.15
+
+# How to interpret a bare "oz" with no "troy"/"t" qualifier.
+#   "avoirdupois" -> 28.3495 g (safe/conservative for jewelry lots)
+#   "troy"        -> 31.1035 g (common seller intent for bullion/coins)
+# Bare-oz listings get an "ambiguous_oz" flag and a confidence penalty either way.
+plain_oz_mode: avoirdupois
+
+# Re-scan interval in minutes (10-15 recommended; do not go lower for scraped sites)
+scan_interval_minutes: 12
+
+# Spot price cache lifetime in minutes
+spot_cache_minutes: 15
+
+# Local dashboard server
+dashboard:
+  host: 127.0.0.1
+  port: 8765
+  auto_refresh_seconds: 120   # browser re-fetches data.json this often
+
+# Minimum confidence (0-100) for a listing to appear in "Top opportunities".
+# Lower-confidence items still appear in the table, just not flagged as top.
+min_confidence_for_top: 50
+
+sources:
+  ebay:
+    enabled: true
+    # Credentials: prefer environment variables (do NOT commit secrets):
+    #   EBAY_CLIENT_ID, EBAY_CLIENT_SECRET
+    # You may also put them here, but env vars win if both are set.
+    client_id: ""
+    client_secret: ""
+    marketplace: EBAY_US
+    environment: production      # or "sandbox"
+    buyer_premium_pct: 0.0       # eBay has no buyer's premium
+    default_shipping_est: 6.00   # used when a listing has no shipping cost data
+    results_per_search: 50
+    search_terms:
+      - "sterling silver scrap lot"
+      - "sterling silver flatware lot"
+      - "14k gold lot grams"
+      - "10k gold scrap"
+      - "90% silver coins"
+      - "junk silver lot"
+      - "gold jewelry lot grams"
+      - ".999 fine silver"
+      - "14k solid rope bracelet"
+      - "14k rope bracelet scrap"
+      - "14k gold bracelet broken"
+
+  shopgoodwill:
+    # DISABLED BY DEFAULT — read the ToS warning in scrapers/shopgoodwill.py
+    # before enabling. Automated access may violate their Terms of Service.
+    enabled: false
+    buyer_premium_pct: 0.0       # SGW has no buyer's premium; shipping/handling is the cost
+    default_shipping_est: 12.00
+    min_seconds_between_requests: 4.0
+    search_terms:
+      - "sterling silver"
+      - "14k gold"
+      - "gold jewelry lot"
+      - "silver coins"
+
+  hibid:
+    enabled: false               # skeleton module — see scrapers/hibid.py
+    buyer_premium_pct: 0.15      # typical 15-18%; VARIES PER AUCTION HOUSE — verify!
+    default_shipping_est: 15.00
+    min_seconds_between_requests: 4.0
+    search_terms:
+      - "sterling silver lot"
+      - "gold jewelry"
+
+  liveauctioneers:
+    enabled: false               # skeleton module — see scrapers/liveauctioneers.py
+    buyer_premium_pct: 0.25      # typically 20-28% — verify per auction!
+    default_shipping_est: 20.00
+    min_seconds_between_requests: 4.0
+    search_terms:
+      - "scrap gold"
+      - "sterling silver lot"
