@@ -83,7 +83,7 @@ never end up in the file.
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -v    # 30 tests, all offline
+python -m unittest discover -s tests -v    # 32 tests, all offline
 ```
 
 ## Files
